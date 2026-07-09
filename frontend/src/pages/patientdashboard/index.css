@@ -1,0 +1,47 @@
+.patient-dashboard {
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fbfb 100%);
+}
+
+.patient-dashboard .dashboard-header {
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(15, 118, 110, 0.02)),
+    #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  padding: 22px;
+}
+
+.patient-dashboard .dashboard-header h1 {
+  font-size: clamp(30px, 4.2vw, 48px);
+}
+
+.patient-dashboard .form-panel {
+  align-self: start;
+  background: #f8fafc;
+}
+
+.patient-dashboard .form-panel button[type="submit"] {
+  background: linear-gradient(135deg, #14857c 0%, #0f766e 56%, #0a5f59 100%);
+}
+
+.patient-dashboard .panel-list {
+  align-content: start;
+}
+
+.patient-dashboard .record-card {
+  border-left: 4px solid #0f766e;
+}
+
+.patient-dashboard .prescriptions-panel {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(15, 118, 110, 0.08), transparent 30%),
+    #ffffff;
+}
+
+@media (max-width: 860px) {
+  .patient-dashboard .dashboard-header {
+    padding: 18px;
+  }
+}

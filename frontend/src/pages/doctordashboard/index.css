@@ -1,0 +1,55 @@
+.doctor-dashboard {
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+}
+
+.doctor-dashboard .dashboard-header {
+  background:
+    linear-gradient(135deg, rgba(201, 93, 79, 0.1), rgba(15, 118, 110, 0.04)),
+    #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  padding: 22px;
+}
+
+.doctor-dashboard .dashboard-header h1 {
+  font-size: clamp(30px, 4.2vw, 48px);
+}
+
+.doctor-dashboard .appointment-requests {
+  align-content: start;
+}
+
+.doctor-dashboard .form-panel {
+  align-self: start;
+  background: #f8fafc;
+  position: sticky;
+  top: 96px;
+}
+
+.doctor-dashboard .form-panel button[type="submit"] {
+  background: linear-gradient(135deg, #14857c 0%, #0f766e 56%, #0a5f59 100%);
+}
+
+.doctor-dashboard .record-card {
+  border-left: 4px solid #c95d4f;
+}
+
+.doctor-dashboard .inline-actions {
+  margin-top: 4px;
+}
+
+.doctor-dashboard .inline-actions button:first-child {
+  background: linear-gradient(135deg, #14857c 0%, #0f766e 56%, #0a5f59 100%);
+}
+
+@media (max-width: 860px) {
+  .doctor-dashboard .dashboard-header {
+    padding: 18px;
+  }
+
+  .doctor-dashboard .form-panel {
+    position: static;
+  }
+}
