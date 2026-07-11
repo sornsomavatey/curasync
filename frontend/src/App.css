@@ -30,10 +30,10 @@
 }
 
 .brand-button {
-  color: #0f766e;
+  color: #2d6cdf;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .topbar nav {
@@ -45,7 +45,8 @@
 
 .topbar nav button:hover,
 .link-button:hover {
-  background: #e6f4f1;
+  background: #eef3ff;
+  color: #2d6cdf;
 }
 
 main {
@@ -60,6 +61,15 @@ main {
   padding: 0;
 }
 
+.dashboard-view main {
+  max-width: none;
+  padding: 0;
+}
+
+.dashboard-view .notice {
+  margin-bottom: 0;
+}
+
 button,
 input,
 select,
@@ -69,36 +79,39 @@ textarea {
 
 button {
   align-items: center;
-  background: #0f766e;
+  background: #2d6cdf;
   border: 0;
   border-radius: 8px;
   color: #ffffff;
   cursor: pointer;
   display: inline-flex;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   justify-content: center;
   min-height: 38px;
   padding: 8px 14px;
 }
 
 button:hover {
-  background: #115e59;
+  background: #1f57c3;
 }
 
 button:disabled {
-  background: #9ca3af;
+  background: #eef2f7;
+  color: #94a3b8;
   cursor: not-allowed;
 }
 
 .secondary-button {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #334155;
+  border: 1px solid #c7d3e5;
+  color: #2d4263;
 }
 
 .secondary-button:hover {
-  background: #eef2f7;
+  background: #f4f7fb;
+  border-color: #9db4d6;
+  color: #2d6cdf;
 }
 
 .session-chip,
@@ -108,7 +121,7 @@ button:disabled {
   border-radius: 999px;
   display: inline-flex;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 650;
   line-height: 1;
 }
 
@@ -127,7 +140,7 @@ button:disabled {
 }
 
 .eyebrow {
-  color: #0f766e;
+  color: #2d6cdf;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -196,7 +209,7 @@ button:disabled {
   color: #334155;
   display: grid;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 650;
   gap: 7px;
 }
 
@@ -284,7 +297,7 @@ button:focus-visible {
 .stat-strip span {
   color: #52616b;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 650;
 }
 
 .dashboard-grid {
@@ -328,7 +341,7 @@ button:focus-visible {
 
 .record-card small {
   color: #64748b;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .status-pill {

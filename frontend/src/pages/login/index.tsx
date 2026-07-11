@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import './index.css'
 
@@ -10,9 +10,26 @@ type LoginPageProps = {
 function LoginPage({ onLogin, onSwitchToRegister }: LoginPageProps) {
   const [email, setEmail] = useState('clinic@clinicflow.test')
   const [password, setPassword] = useState('clinic123')
+  const [showPassword, setShowPassword] = useState(false)
+  const [rememberWorkspace, setRememberWorkspace] = useState(true)
+
+  useEffect(() => {
+    const savedEmail = window.localStorage.getItem('clinicflow-login-email')
+
+    if (savedEmail) {
+      setEmail(savedEmail)
+    }
+  }, [])
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+
+    if (rememberWorkspace) {
+      window.localStorage.setItem('clinicflow-login-email', email)
+    } else {
+      window.localStorage.removeItem('clinicflow-login-email')
+    }
+
     onLogin(email, password)
   }
 
@@ -25,40 +42,78 @@ function LoginPage({ onLogin, onSwitchToRegister }: LoginPageProps) {
     <section className="auth-layout login-page">
       <div className="auth-copy">
         <span className="eyebrow">Clinic workspace</span>
-        <h1>Login to ClinicFlow</h1>
+        <h1>Welcome back to ClinicFlow.</h1>
         <p>
-          Use the demo clinic account or sign in with a workspace you created
-          during this session.
+          Pick up today&apos;s appointments, missed-call follow-up, and payment
+          reminders from the clinic workspace.
         </p>
-        <div className="demo-actions">
-          <button type="button" onClick={fillDemoLogin}>
-            Fill demo clinic
-          </button>
-        </div>
+
       </div>
 
       <form className="form-panel auth-form" onSubmit={handleSubmit}>
+        <div className="form-heading">
+          <span>Secure sign in</span>
+          <h2>Access your dashboard</h2>
+        </div>
+
+        <button className="demo-inline-button" type="button" onClick={fillDemoLogin}>
+          Use demo account
+        </button>
+
         <label>
           Email
           <input
             required
+            autoComplete="email"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            placeholder="clinic@example.com"
           />
         </label>
 
-        <label>
-          Password
-          <input
-            required
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-        </label>
+        <div className="password-field">
+          <label htmlFor="clinic-password">Password</label>
+          <div className="password-input-row">
+            <input
+              id="clinic-password"
+              required
+              autoComplete="current-password"
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Enter your password"
+            />
+            <button
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="password-toggle"
+              type="button"
+              onClick={() => setShowPassword((currentValue) => !currentValue)}
+            >
+              {showPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
+        </div>
 
-        <button type="submit">Login</button>
+        <div className="form-options">
+          <label className="checkbox-option">
+            <input
+              checked={rememberWorkspace}
+              type="checkbox"
+              onChange={(event) => setRememberWorkspace(event.target.checked)}
+            />
+            Remember workspace
+          </label>
+          <button
+            className="forgot-button"
+            type="button"
+            onClick={() => window.alert('Password reset is not connected in this demo workspace yet.')}
+          >
+            Forgot password?
+          </button>
+        </div>
+
+        <button type="submit">Login to dashboard</button>
         <button className="link-button" type="button" onClick={onSwitchToRegister}>
           Need a workspace? Book a demo
         </button>

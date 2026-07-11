@@ -269,6 +269,17 @@ function App() {
     setNotice('Payment status updated.')
   }
 
+  const createAppointment = (appointment: Omit<ClinicAppointment, 'id'>) => {
+    setAppointments((currentAppointments) => [
+      ...currentAppointments,
+      {
+        ...appointment,
+        id: `appt-${Date.now()}`,
+      },
+    ])
+    setNotice('Appointment added to today\'s schedule.')
+  }
+
   const renderMainView = () => {
     if (view === 'register') {
       return <RegisterPage onRegister={registerClinic} onSwitchToLogin={() => selectView('login')} />
@@ -284,6 +295,7 @@ function App() {
           appointments={appointments}
           clinic={currentClinic ?? demoClinic}
           onCompleteTask={completeTask}
+          onCreateAppointment={createAppointment}
           onMarkPatientPaid={markPatientPaid}
           onUpdateAppointmentStatus={updateAppointmentStatus}
           patients={patients}
@@ -296,9 +308,14 @@ function App() {
   }
 
   const isHomeView = view === 'home'
+  const isDashboardView = view === 'dashboard'
 
   return (
-    <div className={`app-shell ${isHomeView ? 'home-view' : 'app-view'}`}>
+    <div
+      className={`app-shell ${
+        isHomeView ? 'home-view' : isDashboardView ? 'dashboard-view' : 'app-view'
+      }`}
+    >
       {!isHomeView && (
         <header className="topbar">
           <button className="brand-button" type="button" onClick={() => selectView('home')}>
@@ -325,7 +342,7 @@ function App() {
         </header>
       )}
 
-      {notice && !isHomeView && <p className="notice">{notice}</p>}
+      {notice && !isHomeView && !isDashboardView && <p className="notice">{notice}</p>}
 
       <main>{renderMainView()}</main>
     </div>
